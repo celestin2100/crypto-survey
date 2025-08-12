@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title> Surveys  – 150-Question Cryptocurrency Quiz</title>
+
+  <!-- SEO & Social -->
+  <meta name="description" content="Explore cutting-edge static-site techniques via an interactive 150-question cryptocurrency quiz"/>
+  <meta name="keywords" content="static site, cryptocurrency quiz, PWA, offline, modern web"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="author" content="StaticWizard"/>
+
+  <!-- PWA / Modern meta -->
+  <meta name="theme-color" content="#0f0f23"/>
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiQ3J5cHRvIFF1aXoiLCJzaG9ydF9uYW1lIjoiQ3J5cHRvUXVpeiIsInN0YXJ0X3VybCI6Ii4vbXMtZXhjZWwuaHRtbCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZjBmMjMiLCJ0aGVtZV9jb2xvciI6IiMwZjBmMjMifQ=="/>
+
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:title" content="Surveys"/>
+  <meta property="og:description" content="Test your crypto knowledge with 150 interactive questions"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://example*com/ms-excel.html"/>
+  <meta property="og:image" content="https://example*com/og-crypto.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Cryptocurrency Quiz – Static Modern Features"/>
+  <meta name="twitter:description" content="150-question quiz built with only one HTML file."/>
+  <meta name="twitter:image" content="https://example*com/og-crypto.png"/>
+
+  <!-- Inline critical CSS -->
+  <style>
+    :root {
+      --bg: #0f0f23;
+      --fg: #fafafa;
+      --accent: #00b894;
+      --wrong: #ff6b6b;
+      --correct: #51cf66;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 2rem; background: var(--bg); color: var(--fg);
+      display: flex; flex-direction: column; min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+    header, footer { text-align: center; }
+    h1 { font-size: 2.5rem; margin: 0 0 1rem 0; }
+    #quizBox {
+      max-width: 700px; margin: auto; flex: 1;
+      background: #1b1b38; padding: 2rem; border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    }
+    .question { margin-bottom: 1.5rem; }
+    .question h3 { margin: 0 0 .5rem 0; font-size: 1.1rem; }
+    .options { list-style: none; padding: 0; }
+    .options li {
+      padding: .75rem 1rem; margin: .3rem 0; border: 1px solid #333;
+      border-radius: 6px; cursor: pointer; transition: .2s;
+    }
+    .options li:hover { background: #26264f; }
+    .options li.selected { background: var(--accent); color: #000; }
+    .options li.correct { background: var(--correct); }
+    .options li.wrong { background: var(--wrong); }
+    #scoreBar {
+      position: sticky; top: 0; background: var(--bg);
+      padding: .5rem 0; font-size: 1.2rem;
+    }
+    #scoreBar span { margin-right: 1rem; }
+    button {
+      background: var(--accent); color: #000;
+      border: none; padding: .75rem 1.5rem; font-size: 1rem;
+      border-radius: 6px; cursor: pointer;
+    }
+    footer { margin-top: 2rem; font-size: .8rem; color: #999; }
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      #quizBox { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Surveys & Quizzes</h1>
+    <p>Experience a 150-question cryptocurrency quiz </p>
+  </header>
+
+  <!-- Progress / score bar -->
+  <div id="scoreBar">
+    <span id="qNum">Question 1/150</span>
+    <span id="score">Score: 0/150</span>
+  </div>
+
+  <!-- Quiz container -->
+  <div id="quizBox"></div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 StaticWizard | All rights reserved | Built with ❤️ for the modern web
+  </footer>
+
+  <script>
+    /* === 150 Cryptocurrency Multiple-Choice Questions === */
+    const questions = [
+      // Original 50
+      {q:"Who is the pseudonymous creator of Bitcoin?",opts:["Satoshi Nakamoto","Vitalik Buterin","Nick Szabo","Hal Finney"],a:0},
+      {q:"What year did the Bitcoin whitepaper appear?",opts:["2007","2008","2009","2010"],a:1},
+      {q:"Which consensus mechanism does Bitcoin use?",opts:["Proof-of-Stake","Proof-of-Work","DPoS","Proof-of-Authority"],a:1},
+      {q:"Ethereum’s native currency is called?",opts:["Ether","Ethereum","Gas","Gwei"],a:0},
+      {q:"What is the smallest unit of Bitcoin?",opts:["Bit","Satoshi","Wei","Finney"],a:1},
+      {q:"Which blockchain introduced smart contracts first?",opts:["Bitcoin","Ethereum","Litecoin","Cardano"],a:1},
+      {q:"How many Bitcoin will ever exist?",opts:["20 million","21 million","100 million","Unlimited"],a:1},
+      {q:"What does DeFi stand for?",opts:["Defense Finance","Decentralized Finance","Definitive Finance","Digital Fiat"],a:1},
+      {q:"Which exchange famously collapsed in 2022?",opts:["Coinbase","Binance","FTX","Kraken"],a:2},
+      {q:"In crypto, what is a private key?",opts:["A password to an exchange","A secret number controlling funds","A public address","A mining algorithm"],a:1},
+      {q:"Which algorithm does Litecoin use for mining?",opts:["SHA-256","Scrypt","Ethash","RandomX"],a:1},
+      {q:"What is a Layer-2 Bitcoin scaling solution?",opts:["Polkadot","Lightning Network","Polygon","Arbitrum"],a:1},
+      {q:"What does NFT stand for?",opts:["Non-Fungible Token","Net Financial Tool","New File Transfer","Not For Trade"],a:0},
+      {q:"Which country adopted Bitcoin as legal tender first?",opts:["United States","El Salvador","Panama","Nigeria"],a:1},
+      {q:"What is the purpose of a Merkle tree?",opts:["Create stablecoins","Efficient transaction verification","Mint NFTs","Stake tokens"],a:1},
+      {q:"Which token standard is used for most Ethereum NFTs?",opts:["ERC-20","ERC-721","ERC-777","BEP-20"],a:1},
+      {q:"What does DAO mean?",opts:["Digital Asset Operation","Decentralized Autonomous Organization","Distributed Accounting Office","Data Access Object"],a:1},
+      {q:"Which crypto project aims to be 'the internet of blockchains'?",opts:["Ethereum","Polkadot","Cardano","Solana"],a:1},
+      {q:"What is a 51% attack?",opts:["Majority hashrate takeover","51% price drop","51% staking power","51% token burn"],a:0},
+      {q:"Which stablecoin is fully backed by USD reserves?",opts:["DAI","USDT","USDC","UST"],a:2},
+      {q:"What is 'gas' on Ethereum?",opts:["Mining reward","Transaction fee","Smart contract code","Storage unit"],a:1},
+      {q:"Which hardware wallet brand is the most popular?",opts:["Trezor","Ledger","KeepKey","BitBox"],a:1},
+      {q:"What does HODL mean?",opts:["Hold On for Dear Life","Hold On Don't Leave","High Order Data Logic","Hold Or Dump Later"],a:0},
+      {q:"Which consensus does Cardano use?",opts:["Ouroboros PoS","Nakamoto PoW","Avalanche","Tendermint"],a:0},
+      {q:"What is a seed phrase?",opts:["A random password","A recovery mnemonic","A private key hash","A block hash"],a:1},
+      {q:"Which crypto is known as 'digital silver'?",opts:["Bitcoin","Ethereum","Litecoin","Ripple"],a:2},
+      {q:"What is the block time of Ethereum post-Merge?",opts:["~12 seconds","~10 minutes","~1 minute","~5 seconds"],a:0},
+      {q:"Which network uses XRP?",opts:["Stellar","Ripple","Algorand","Hedera"],a:1},
+      {q:"What is a hard fork?",opts:["A bug fix","A non-backward compatible upgrade","A soft update","A marketing term"],a:1},
+      {q:"Which metric measures Bitcoin scarcity?",opts:["Hash rate","Stock-to-flow","Gas price","Market cap"],a:1},
+      {q:"What is the total supply of Ether?",opts:["21 million","100 million","Unlimited","1 billion"],a:2},
+      {q:"Which algorithm secures Dogecoin?",opts:["Scrypt","SHA-256","Ethash","RandomX"],a:0},
+      {q:"What does KYC stand for?",opts:["Know Your Crypto","Know Your Customer","Keep Your Coins","Key Yield Control"],a:1},
+      {q:"Which country mines the most Bitcoin?",opts:["China","United States","Russia","Kazakhstan"],a:1},
+      {q:"What is a cold wallet?",opts:["An exchange wallet","An offline wallet","A mobile wallet","A browser extension"],a:1},
+      {q:"How many confirmations are generally advised for large Bitcoin payments?",opts:["1","3","6","100"],a:2},
+      {q:"Which token is used to pay fees on Binance Smart Chain?",opts:["BNB","BUSD","ETH","BTC"],a:0},
+      {q:"What is a rug pull?",opts:["A DeFi hack","A scam where liquidity is removed","A hardware failure","A market dip"],a:1},
+      {q:"Which upgrade introduced Ethereum’s EIP-1559 fee burn?",opts:["London","Berlin","Shanghai","Paris"],a:0},
+      {q:"What is Taproot?",opts:["A Bitcoin privacy upgrade","An Ethereum scaling solution","A Solana feature","A Cardano token"],a:0},
+      {q:"Which consensus does Solana use?",opts:["Proof-of-History + PoS","Pure PoS","PoW","DPoS"],a:0},
+      {q:"What is a vanity address?",opts:["A multisig address","A custom human-readable address","A cold storage address","A contract address"],a:1},
+      {q:"Which company created USDC?",opts:["Tether","Circle","Binance","Coinbase"],a:1},
+      {q:"What does ASIC stand for?",opts:["Application-Specific Integrated Circuit","Advanced Secure Internet Code","Automated Smart Investment Contract","Anonymous Secure Identity Chip"],a:0},
+      {q:"Which crypto was the first to implement zk-SNARKs?",opts:["Bitcoin","Ethereum","Zcash","Monero"],a:2},
+      {q:"What is a sidechain?",opts:["A separate blockchain connected via two-way peg","A hard fork","A soft fork","A Lightning channel"],a:0},
+      {q:"Which layer-2 uses optimistic rollups?",opts:["Polygon PoS","Arbitrum","Lightning","BSC"],a:1},
+      {q:"What is slashing in PoS?",opts:["Price crash","Penalty for malicious validators","Gas refund","Token burn"],a:1},
+      {q:"Which crypto is privacy-focused and uses ring signatures?",opts:["Zcash","Monero","Bitcoin","Litecoin"],a:1},
+      {q:"What is the difficulty bomb?",opts:["Ethereum’s planned PoW shutdown mechanism","Bitcoin halving","Solana outage","Cardano epoch"],a:0},
+
+      // NEW 100
+      {q:"What is the maximum supply of Binance Coin (BNB)?",opts:["100 million","200 million","Unlimited","21 million"],a:1},
+      {q:"Which protocol introduced flash loans?",opts:["Aave","Compound","MakerDAO","Uniswap"],a:0},
+      {q:"What is the native token of the Avalanche platform?",opts:["AVAX","ATOM","DOT","SOL"],a:0},
+      {q:"Which consensus does Algorand use?",opts:["Pure Proof-of-Stake","Proof-of-Work","Delegated PoS","Proof-of-Authority"],a:0},
+      {q:"What does TVL mean in DeFi?",opts:["Total Value Locked","Token Volume Ledger","Transaction Velocity Level","Trustless Value Layer"],a:0},
+      {q:"Who founded Ethereum?",opts:["Satoshi Nakamoto","Vitalik Buterin","Charles Hoskinson","Gavin Wood"],a:1},
+      {q:"Which stablecoin is decentralized and crypto-collateralized?",opts:["USDT","USDC","DAI","BUSD"],a:2},
+      {q:"What is a liquidity pool?",opts:["A fiat reserve","A smart contract holding paired tokens","A mining pool","An NFT collection"],a:1},
+      {q:"Which network hosts CryptoKitties?",opts:["Bitcoin","Ethereum","Flow","Solana"],a:1},
+      {q:"What year was the first Bitcoin halving?",opts:["2010","2012","2014","2016"],a:1},
+      {q:"Which chain uses the XCM messaging format?",opts:["Polkadot","Cosmos","Solana","Ethereum"],a:0},
+      {q:"What does impermanent loss refer to?",opts:["Hardware failure","Loss vs HODLing when providing liquidity","Exchange hack","NFT price drop"],a:1},
+      {q:"Which exchange pioneered the ICO boom in 2017?",opts:["Binance","Coinbase","Kraken","Bitfinex"],a:0},
+      {q:"Which token incentivizes liquidity on Uniswap v3?",opts:["UNI","LP NFT","ETH","None of these"],a:1},
+      {q:"What is a governance token?",opts:["A stablecoin","A token that grants voting rights","A mining reward","A privacy coin"],a:1},
+      {q:"Which network uses sharding to scale?",opts:["Ethereum 2*0","Bitcoin","Litecoin","Dogecoin"],a:0},
+      {q:"Which NFT project features pixelated punks?",opts:["Bored Ape","CryptoPunks","Pudgy Penguins","Doodles"],a:1},
+      {q:"What is the block reward for Dogecoin as of 2025?",opts:["10,000 DOGE","6*25 DOGE","Unlimited","0 DOGE"],a:0},
+      {q:"Which consensus does Tezos use?",opts:["Liquid Proof-of-Stake","Proof-of-Work","DPoS","Proof-of-Authority"],a:0},
+      {q:"What does ERC-1155 allow?",opts:["Single-token standard","Multi-token standard","Mining algorithm","Stablecoin"],a:1},
+      {q:"Which country banned crypto mining in 2021?",opts:["United States","China","Canada","Germany"],a:1},
+      {q:"Which project created the Move programming language?",opts:["Ethereum","Solana","Aptos","Polkadot"],a:2},
+      {q:"What is a Merkle root?",opts:["Block hash","Root hash summarizing all transactions","Private key","Difficulty target"],a:1},
+      {q:"Which network uses the GHOST protocol?",opts:["Bitcoin","Ethereum","Solana","Cardano"],a:1},
+      {q:"What is EIP-4844 about?",opts:["Fee burn","Proto-danksharding","Mining reward","NFT royalties"],a:1},
+      {q:"Which crypto uses the term 'baking' for staking?",opts:["Tezos","Ethereum","Cardano","Solana"],a:0},
+      {q:"Which stablecoin lost its USD peg in 2022?",opts:["USDC","USDT","UST","DAI"],a:2},
+      {q:"Which company issued the first Bitcoin ETF in the US?",opts:["BlackRock","ProShares","Grayscale","Fidelity"],a:1},
+      {q:"What is a replay attack?",opts:["Double-spend after a fork","Exchange hack","NFT sniping","Mining attack"],a:0},
+      {q:"Which network uses the Snowman consensus?",opts:["Avalanche","Solana","Ethereum","Polkadot"],a:0},
+      {q:"What is the native token of the Polygon network?",opts:["MATIC","POL","AVAX","ETH"],a:0},
+      {q:"Which wallet is browser-extension-based?",opts:["Ledger","MetaMask","Trezor","Coldcard"],a:1},
+      {q:"What does 'minting' an NFT mean?",opts:["Burning tokens","Creating the NFT on-chain","Buying on secondary","Staking NFTs"],a:1},
+      {q:"Which consensus does Cosmos use?",opts:["Tendermint BFT","Proof-of-Work","DPoS","Snowman"],a:0},
+      {q:"What is a wrapped token?",opts:["Hardware token","Token pegged 1:1 to another asset","Privacy coin","Mining reward"],a:1},
+      {q:"Which chain launched the first ICO on Ethereum?",opts:["Augur","Maker","DAO","Uniswap"],a:2},
+      {q:"Which project focuses on decentralized oracles?",opts:["Chainlink","Band","API3","All of these"],a:3},
+      {q:"Which NFT marketplace uses the LOOKS token?",opts:["OpenSea","LooksRare","Blur","Rarible"],a:1},
+      {q:"What is the smallest unit of Ether?",opts:["Wei","Gwei","Szabo","Finney"],a:0},
+      {q:"Which upgrade will enable withdrawals for Ethereum stakers?",opts:["Shanghai","London","Berlin","Merge"],a:0},
+      {q:"Which crypto uses the term 'epochs' for staking periods?",opts:["Cardano","Ethereum","Bitcoin","Dogecoin"],a:0},
+      {q:"Which network uses the term 'parachains'?",opts:["Polkadot","Kusama","Both","Neither"],a:2},
+      {q:"Which token standard supports soulbound tokens?",opts:["ERC-20","ERC-721","ERC-1155","EIP-5192"],a:3},
+      {q:"Which country uses the Petro cryptocurrency?",opts:["Venezuela","Iran","Russia","Cuba"],a:0},
+      {q:"Which consensus does Near use?",opts:["Nightshade","Tendermint","PoW","Avalanche"],a:0},
+      {q:"What is the total supply of Bitcoin Cash?",opts:["21 million","42 million","100 million","Unlimited"],a:0},
+      {q:"Which project introduced optimistic rollups first?",opts:["Optimism","Arbitrum","zkSync","StarkNet"],a:0},
+      {q:"Which NFT collection was given free to CryptoPunks holders?",opts:["Meebits","Bored Ape","Azuki","CloneX"],a:0},
+      {q:"Which network uses the 'gwei' unit?",opts:["Ethereum","Bitcoin","Solana","Cardano"],a:0},
+      {q:"What does 'yield farming' involve?",opts:["Staking or lending for rewards","Mining","NFT minting","Arbitrage"],a:0},
+      {q:"Which chain hosts Axie Infinity?",opts:["Ethereum","Ronin","Flow","Polygon"],a:1},
+      {q:"Which token is used for governance in Uniswap?",opts:["UNI","ETH","LP","USDC"],a:0},
+      {q:"Which consensus does Fantom use?",opts:["Lachesis","Tendermint","PoW","Snowman"],a:0},
+      {q:"What is a block explorer?",opts:["Mining tool","Blockchain search engine","Wallet","Exchange"],a:1},
+      {q:"Which network uses the 'luna' token as gas?",opts:["Terra Classic","Solana","Cardano","Avalanche"],a:0},
+      {q:"Which upgrade introduced EIP-1559?",opts:["London","Berlin","Shanghai","Paris"],a:0},
+      {q:"Which crypto is known for 'ringCT' privacy?",opts:["Monero","Zcash","Dash","Grin"],a:0},
+      {q:"Which project created the 'Internet Computer'?",opts:["Dfinity","Ethereum","Polkadot","Solana"],a:0},
+      {q:"Which network uses 'collators'?",opts:["Polkadot","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which token standard is for semi-fungible tokens?",opts:["ERC-20","ERC-721","ERC-1155","ERC-777"],a:2},
+      {q:"Which exchange launched the BNB token?",opts:["Binance","Coinbase","Kraken","Huobi"],a:0},
+      {q:"What is a genesis block?",opts:["First block of a blockchain","Last block","Empty block","Forked block"],a:0},
+      {q:"Which network uses 'epochs' and 'slots'?",opts:["Ethereum 2*0","Bitcoin","Solana","Dogecoin"],a:0},
+      {q:"Which NFT marketplace airdropped the BLUR token?",opts:["OpenSea","Blur","LooksRare","X2Y2"],a:1},
+      {q:"Which consensus does Hedera use?",opts:["Hashgraph","PoW","PoS","DPoS"],a:0},
+      {q:"Which project pioneered automated market makers (AMMs)?",opts:["Uniswap","SushiSwap","Balancer","Curve"],a:0},
+      {q:"Which network uses 'governance by coin voting'?",opts:["Tezos","Ethereum","Bitcoin","Litecoin"],a:0},
+      {q:"Which stablecoin is issued by Gemini?",opts:["GUSD","USDC","USDT","DAI"],a:0},
+      {q:"What is 'slippage' in trading?",opts:["Price change between order and execution","Gas fee","NFT royalty","Staking reward"],a:0},
+      {q:"Which chain uses 'validators' instead of miners?",opts:["Ethereum 2*0","Bitcoin","Litecoin","Dogecoin"],a:0},
+      {q:"Which project introduced 'liquidity mining'?",opts:["Compound","Uniswap","Balancer","SushiSwap"],a:0},
+      {q:"Which network uses 'bakers' and 'endorsers'?",opts:["Tezos","Ethereum","Solana","Cardano"],a:0},
+      {q:"Which upgrade will introduce sharding to Ethereum?",opts:["Danksharding","Berlin","London","Merge"],a:0},
+      {q:"Which token is used for gas on Fantom?",opts:["FTM","ETH","BNB","MATIC"],a:0},
+      {q:"Which NFT project features voxel characters?",opts:["CloneX","Meebits","Azuki","Doodles"],a:1},
+      {q:"Which network uses the 'loom' SDK for dApps?",opts:["Loom Network","Ethereum","Solana","Cardano"],a:0},
+      {q:"Which crypto exchange is headquartered in the US?",opts:["Coinbase","Binance","Huobi","OKX"],a:0},
+      {q:"Which token is required to create an account on EOS?",opts:["RAM","CPU","NET","EOS"],a:0},
+      {q:"Which project created the 'Move' language used in Aptos?",opts:["Meta (Diem)","Ethereum","Solana","Cardano"],a:0},
+      {q:"Which network uses 'delegated staking'?",opts:["Cardano","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which stablecoin is algorithmic by design?",opts:["DAI","USDC","USDT","GUSD"],a:0},
+      {q:"Which network uses 'paratime' for scalability?",opts:["Oasis","Ethereum","Solana","Polkadot"],a:0},
+      {q:"Which project introduced 'flash minting'?",opts:["Aave","MakerDAO","Compound","Uniswap"],a:0},
+      {q:"Which network uses 'governance proposals' on-chain?",opts:["Cosmos","Bitcoin","Litecoin","Dogecoin"],a:0},
+      {q:"Which NFT marketplace uses $RARI for rewards?",opts:["Rarible","OpenSea","Blur","LooksRare"],a:0},
+      {q:"Which chain uses 'subnets'?",opts:["Avalanche","Ethereum","Solana","Cardano"],a:0},
+      {q:"Which token is used for governance in SushiSwap?",opts:["SUSHI","ETH","UNI","CVX"],a:0},
+      {q:"Which network uses 'sentries' and 'validators'?",opts:["Cosmos","Bitcoin","Ethereum","Solana"],a:0},
+      {q:"Which upgrade introduced 'proto-danksharding'?",opts:["EIP-4844","EIP-1559","EIP-721","EIP-20"],a:0},
+      {q:"Which stablecoin is issued by Paxos?",opts:["PAX","USDC","USDT","DAI"],a:0},
+      {q:"Which network uses 'epochs' for staking rewards?",opts:["Cardano","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which project introduced 'cross-chain bridges' early?",opts:["Polkadot","Cosmos","Both","Neither"],a:2},
+      {q:"Which NFT project features 'generative art'?",opts:["Art Blocks","Bored Ape","CryptoPunks","Doodles"],a:0},
+      {q:"Which token is used for gas on Optimism?",opts:["ETH","OP","ARB","MATIC"],a:0},
+      {q:"Which network uses 'rollups' for scaling?",opts:["Ethereum","Bitcoin","Litecoin","Dogecoin"],a:0},
+      {q:"Which project created the 'Phantom' wallet?",opts:["Solana","Ethereum","Polygon","Avalanche"],a:0},
+      {q:"Which NFT marketplace uses $X2Y2 tokens?",opts:["X2Y2","OpenSea","Blur","LooksRare"],a:0},
+      {q:"Which consensus does Elrond use?",opts:["Secure Proof-of-Stake","PoW","DPoS","Proof-of-Authority"],a:0},
+      {q:"Which token is used for governance in MakerDAO?",opts:["MKR","DAI","ETH","USDC"],a:0},
+      {q:"Which network uses 'superfluid staking'?",opts:["Osmosis","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which project introduced 'veTokens'?",opts:["Curve","Uniswap","SushiSwap","Balancer"],a:0},
+      {q:"Which network uses 'zones' and 'hubs'?",opts:["Cosmos","Polkadot","Ethereum","Solana"],a:0},
+      {q:"Which stablecoin is issued by Stellar?",opts:["USDC","XLM","USD","USDT"],a:0},
+      {q:"Which token is used for gas on zkSync Era?",opts:["ETH","ZK","MATIC","ARB"],a:0},
+      {q:"Which NFT marketplace uses 'reservoir' protocol?",opts:["OpenSea","Blur","LooksRare","X2Y2"],a:0},
+      {q:"Which network uses 'fast finality' via Avalanche consensus?",opts:["Avalanche","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which project introduced 'liquidity gauges'?",opts:["Curve","Balancer","Uniswap","SushiSwap"],a:0},
+      {q:"Which token is used for governance in Balancer?",opts:["BAL","UNI","SUSHI","CVX"],a:0},
+      {q:"Which network uses 'validators' with 32 ETH stake?",opts:["Ethereum 2*0","Bitcoin","Solana","Cardano"],a:0},
+      {q:"Which stablecoin is partially backed by Bitcoin?",opts:["DAI","USDC","USDT","sUSD"],a:0},
+      {q:"Which project created the 'Lens Protocol'?",opts:["Aave","Uniswap","SushiSwap","MakerDAO"],a:0},
+      {q:"Which network uses 'proof-of-history'?",opts:["Solana","Ethereum","Bitcoin","Cardano"],a:0},
+      {q:"Which NFT project features 'dynamic NFTs'?",opts:["Async Art","CryptoPunks","Bored Ape","Doodles"],a:0},
+      {q:"Which token is used for gas on Arbitrum?",opts:["ETH","ARB","MATIC","OP"],a:0},
+      {q:"Which network uses 'governance modules'?",opts:["Cosmos","Ethereum","Bitcoin","Litecoin"],a:0},
+      {q:"Which project introduced 'bonding curves'?",opts:["Bancor","Uniswap","Curve","Balancer"],a:0},
+      {q:"Which stablecoin is issued by MakerDAO?",opts:["DAI","USDC","USDT","GUSD"],a:0},
+      {q:"Which network uses 'IBC' for interoperability?",opts:["Cosmos","Polkadot","Ethereum","Solana"],a:0},
+      {q:"Which token is used for governance in Convex Finance?",opts:["CVX","CRV","ETH","USDC"],a:0},
+      {q:"Which NFT marketplace uses 'royalty enforcement'?",opts:["OpenSea","Blur","LooksRare","All"],a:0},
+      {q:"Which network uses 'epochs' for validator sets?",opts:["Polkadot","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which project introduced 'perpetual swaps'?",opts:["dYdX","Uniswap","SushiSwap","Balancer"],a:0},
+      {q:"Which token is used for gas on StarkNet?",opts:["ETH","STRK","MATIC","ARB"],a:0},
+      {q:"Which network uses 'collators' and 'fishermen'?",opts:["Polkadot","Ethereum","Bitcoin","Solana"],a:0},
+      {q:"Which stablecoin is fully algorithmic?",opts:["UST (original)","USDC","USDT","DAI"],a:0},
+      {q:"Which project created the 'Gitcoin' grants platform?",opts:["GitcoinDAO","Uniswap","Aave","MakerDAO"],a:0},
+      {q:"Which network uses 'fast blocks' with 400ms slots?",opts:["Solana","Ethereum","Bitcoin","Cardano"],a:0},
+      {q:"Which token is used for governance in Yearn Finance?",opts:["YFI","ETH","USDC","CVX"],a:0},
+      {q:"Which NFT marketplace uses 'creator royalties'?",opts:["OpenSea","Blur","LooksRare","All"],a:0}
+    ];
+
+    /* === Runtime === */
+    let current = 0, score = 0, answered = Array(150).fill(false);
+
+    function render() {
+      const q = questions[current];
+      const box = document.getElementById('quizBox');
+      box.innerHTML = `
+        <div class="question">
+          <h3>${current + 1}. ${q.q}</h3>
+          <ul class="options">
+            ${q.opts.map((opt, idx) =>
+              `<li data-idx="${idx}" class="${answered[current] !== false ? (idx === q.a ? 'correct' : (idx === answered[current] ? 'wrong' : '')) : ''}">
+                ${opt}
+              </li>`).join('')}
+          </ul>
+        </div>
+        <div style="margin-top:1rem">
+          <button id="prevBtn" ${current === 0 ? 'disabled' : ''}>Previous</button>
+          <button id="nextBtn">${current === 149 ? 'Finish' : 'Next'}</button>
+        </div>
+      `;
+      document.getElementById('qNum').textContent = `Question ${current + 1}/150`;
+      document.getElementById('score').textContent = `Score: ${score}/150`;
+
+      document.querySelectorAll('.options li').forEach(li => {
+        li.addEventListener('click', () => select(li));
+      });
+      document.getElementById('prevBtn').addEventListener('click', () => { current--; render(); });
+      document.getElementById('nextBtn').addEventListener('click', next);
+    }
+
+    function select(li) {
+      if (answered[current] !== false) return;
+      const idx = parseInt(li.dataset.idx);
+      answered[current] = idx;
+      if (idx === questions[current].a) score++;
+      render();
+    }
+
+    function next() {
+      if (current === 149) {
+        document.getElementById('quizBox').innerHTML = `
+          <h2>Quiz Complete!</h2>
+          <p>You scored <strong>${score}/150</strong></p>
+          <button onclick="location.reload()">Restart</button>
+        `;
+        return;
+      }
+      current++;
+      render();
+    }
+
+    // Kick off
+    render();
+  </script>
+</body>
+</html>

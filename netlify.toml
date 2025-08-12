@@ -1,0 +1,4 @@
+[[redirects]]
+from = "/*"
+to = "/crypto-survey.html"
+status = 200
